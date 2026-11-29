@@ -1,4 +1,3 @@
-
 import express from "express"
 import cors from "cors"
 import mysql2 from "mysql2"
@@ -14,19 +13,16 @@ const sql = mysql2.createPool({
     user: process.env.USUARIO_BANCO,
     password: process.env.SENHA_BANCO,
     database: process.env.NOME_BANCO
-});
+})
 
 app.get("/", (request, response) => {
-
-    const comandoSelect = "SELECT * FROM musicas_janainalima"
+    const comandoSelect = "SELECT * FROM musicas_janainalima" // Substitua pelo nome da sua tabela
 
     sql.query(comandoSelect, (error, data) => {
-
-        if(error){
+        if (error) {
             console.log(error)
             return
         }
-
         response.json(data)
     })
 })
@@ -36,7 +32,6 @@ app.listen(3000, () => {
 })
 
 export default app
-
 app.post("/cadastrar", (request, response) => {
     const { titulo, artista, genero, ano, duracao } = request.body
 
@@ -52,3 +47,18 @@ app.post("/cadastrar", (request, response) => {
     })
 })
 
+app.delete("/apagar/:id", (request, response) => {
+
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_janainalima WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.status(200).json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
