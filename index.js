@@ -41,6 +41,51 @@ app.post("/cadastrar", (request, response) => {
     })
 })
 
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+    const comandoDelete = "DELETE FROM musicas_janainalima WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.status(200).json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
+
+app.get("/musica/:id", (request, response) => {
+    const { id } = request.params;
+    const comandoSelect = "SELECT * FROM musicas_janainalima WHERE id = ?";
+
+    sql.query(comandoSelect, [id], (error, data) => {
+        if (error) {
+            console.error("Erro ao buscar a música:", error);
+            return response.status(500).json({ erro: "Erro ao consultar o banco de dados" });
+        }
+
+        response.json(data[0]);
+    });
+});
+
+app.put("/editar/:id", (request, response) => { 
+    const { id } = request.params;
+    const { titulo, artista, genero, ano, duracao } = request.body;
+    const comandoUpdate = "UPDATE musicas_janainalima SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?";
+    
+    sql.query(comandoUpdate, [titulo, artista, genero, ano, duracao, id], (error, data) => {
+        if (error) {
+            console.error("Erro ao atualizar a música:", error);
+            return response.status(500).json({ erro: "Erro ao atualizar no banco de dados" });
+        }
+
+        response.json({ mensagem: "Música alterada com sucesso!" });
+    });
+});
+
 app.listen(3000, () => {
     console.log("Servidor online na porta 3000");
 });
+
+export default app;
