@@ -15,7 +15,7 @@ const sql = mysql2.createPool({
 })
 
 app.get("/", (request, response) => {
-    '    '    const comandoSelect = "SELECT * FROM musicas_janainalima"
+    const comandoSelect = "SELECT * FROM musicas_janainalima"
 
     sql.query(comandoSelect, (error, data) => {
         if (error) {
@@ -48,7 +48,7 @@ app.delete("/apagar/:id", (request, response) => {
     sql.query(comandoDelete, [id], (error) => {
         if (error) {
             console.log(error)
-            return
+            return response.status(500).json({ erro: "Erro ao apagar música" })
         }
 
         response.status(200).json({ mensagem: "Música apagada com sucesso!" })
@@ -82,10 +82,6 @@ app.put("/editar/:id", (request, response) => {
 
         response.json({ mensagem: "Música alterada com sucesso!" });
     });
-});
-
-app.listen(3000, () => {
-    console.log("Servidor online na porta 3000");
 });
 
 export default app;
