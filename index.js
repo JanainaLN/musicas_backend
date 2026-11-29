@@ -9,23 +9,20 @@ app.use(express.json())
 app.use(cors())
 
 const sql = mysql2.createPool({
-    host: process.env.HOST_BANCO,
+    host: process.env.BANCO_HOST,
     user: process.env.USUARIO_BANCO,
     password: process.env.SENHA_BANCO,
     database: process.env.NOME_BANCO
-});
+})
 
 app.get("/", (request, response) => {
-
-    const comandoSelect = "SELECT * FROM musicas_janainalima"
+    const comandoSelect = "SELECT * FROM musicas_janainalima" // Substitua pelo nome da sua tabela
 
     sql.query(comandoSelect, (error, data) => {
-
-        if(error){
+        if (error) {
             console.log(error)
             return
         }
-
         response.json(data)
     })
 })

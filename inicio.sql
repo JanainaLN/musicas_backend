@@ -1,4 +1,4 @@
--- Active: 1791982270192@@benserverplex.ddns.net@3306@alunos_backend_02MB
+-- Active: 1793047937172@@benserverplex.ddns.net@3306@alunos_Jana_2TIMB
 USE alunos_backend_02MB;
 
 CREATE TABLE musicas_janainalima(
